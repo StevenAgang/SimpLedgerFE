@@ -1,12 +1,13 @@
 import { Routes } from '@angular/router';
-import { Home } from './page/home/home';
-import { Login } from './page/login/login';
-import { Register } from './page/register/register';
+import { Home } from './pages/home/home';
+import { Login } from './pages/login/login';
+import { Register } from './pages/register/register';
+import { Landing } from './pages/landing/landing';
 
 export const routes: Routes = [
   {
     path: '',
-    component: Home,
+    component: Landing,
   },
   {
     path: 'login',
@@ -15,5 +16,9 @@ export const routes: Routes = [
   {
     path: 'register',
     component: Register,
+  },
+  {
+    path: 'home',
+    component: Home,
   },
 ];

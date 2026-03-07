@@ -1,3 +1,53 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+* {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+body {
+  transition: 200ms ease-in-out;
+  background-color: #f5f5f5;
+  position: relative;
+  min-height: 100vh;
+}
+button {
+  cursor: pointer;
+}
+
+@layer components {
+  .btnGlobal {
+    @apply px-4 
+        py-2
+        font-semibold
+        rounded-3xl
+        transition-all
+        duration-200
+        hover:scale-[1.02]
+        cursor-pointer;
+  }
+
+  .inputGlobal {
+    @apply px-3
+    py-2
+    my-3
+    bg-[#f5f5f5]
+    rounded-lg
+    border
+    border-black/10
+    text-sm;
+  }
+
+  .labelGlobal {
+    @apply px-2
+    font-semibold;
+  }
+
+  .error-global {
+    @apply mb-2
+    text-red-500
+    font-semibold
+    tracking-wide
+    leading-tight
+    px-2;
+  }
+}

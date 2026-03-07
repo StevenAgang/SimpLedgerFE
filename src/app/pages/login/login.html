@@ -1,0 +1,114 @@
+<section
+  class="max-w-120 mx-auto flex flex-col justify-center absolute top-0 left-0 right-0 bottom-0"
+>
+  <section class="bg-white/90 rounded-3xl p-5">
+    <a routerLink="" class="flex flex-row gap-2 items-center text-sm justify-center my-4">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1"
+        stroke="currentColor"
+        class="size-5"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18"
+        />
+      </svg>
+      Go back
+    </a>
+    <h1 class="text-center text-2xl font-bold tracking-wide leading-tight">Welcome Back</h1>
+    @if (formState() && error() != '') {
+      <section class="error-global bg-red-100 text-center rounded-sm text-sm mx-auto mt-10 py-3">
+        <p>Invalid login credentials</p>
+      </section>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submitLogin()" class="flex flex-col p-7 my-5">
+      <label for="email" class="labelGlobal">Email</label>
+      <input
+        type="text"
+        id="email"
+        class="inputGlobal"
+        formControlName="email"
+        placeholder="you@Example.com"
+      />
+      @if (emailState()?.touched && emailState()?.invalid) {
+        @if (emailState()?.errors?.['required']) {
+          <p class="error-global">Email is required</p>
+        }
+        @if (emailState()?.errors?.['email']) {
+          <p class="error-global">Email is invalid</p>
+        }
+      }
+      <label for="password" class="labelGlobal">Password</label>
+      <input type="password" id="passowrd" class="inputGlobal" formControlName="password" />
+      @if (passwordState()?.touched && passwordState()?.invalid) {
+        @if (passwordState()?.errors?.['required']) {
+          <p class="error-global">Password is required</p>
+        } @else {
+          <ul>
+            <li class="mb-2 font-semibold tracking-wide leading-tight px-2">
+              Password must contain:
+            </li>
+            <li
+              class="error-global"
+              [ngClass]="{
+                'text-green-500!': !passwordState()?.errors?.['lessThanEight'],
+              }"
+            >
+              At least 8 characters
+            </li>
+            <li
+              class="error-global"
+              [ngClass]="{
+                'text-green-500!': !passwordState()?.errors?.['missingUppercase'],
+              }"
+            >
+              One uppercase letter (A-Z)
+            </li>
+            <li
+              class="error-global"
+              [ngClass]="{
+                'text-green-500!': !passwordState()?.errors?.['missingLowercase'],
+              }"
+            >
+              One lowercase letter (a-z)
+            </li>
+            <li
+              class="error-global"
+              [ngClass]="{
+                'text-green-500!': !passwordState()?.errors?.['missingDigit'],
+              }"
+            >
+              One number (0-9)
+            </li>
+            <li
+              class="error-global"
+              [ngClass]="{
+                'text-green-500!': !passwordState()?.errors?.['missingSpecialCharacter'],
+              }"
+            >
+              One special character (!@#$%^&*)
+            </li>
+          </ul>
+        }
+      }
+      <button
+        type="submit"
+        [disabled]="!formState()"
+        [ngClass]="{
+          btnGlobal: true,
+          'bg-[#1666ba]': true,
+          'text-white mt-3': true,
+          'bg-black/10': !formState(),
+          'hover:scale-[1.0]': !formState(),
+        }"
+      >
+        Dive in
+      </button>
+    </form>
+  </section>
+</section>
