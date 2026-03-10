@@ -1,114 +1,96 @@
 <section
   class="max-w-120 mx-auto flex flex-col justify-center absolute top-0 left-0 right-0 bottom-0"
 >
-  <section class="bg-white/90 rounded-3xl p-5">
-    <a routerLink="" class="flex flex-row gap-2 items-center text-sm justify-center my-4">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1"
-        stroke="currentColor"
-        class="size-5"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18"
-        />
-      </svg>
-      Go back
-    </a>
-    <h1 class="text-center text-2xl font-bold tracking-wide leading-tight">Welcome Back</h1>
+  <section
+    class="relative bg-white/90 rounded-3xl p-5 flex justify-center flex-col items-center max-w-110"
+  >
+    <section
+      class="bg-[#00D4C8]/20 blur-[6rem] w-70 h-70 rounded-3xl absolute -left-10 -top-10 -z-1"
+    ></section>
+    <section>
+      <section class="flex gap-2 items-center my-5">
+        <figure class="w-13 h-13 bg-[#280F48] flex justify-center items-center rounded-2xl">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M26.3167 14.4175C26.9054 14.2909 27.1242 14.3726 27.1721 14.3956C27.1918 14.4367 27.2365 14.5713 27.2055 14.8891C27.1606 15.3503 26.9668 16.0031 26.5715 16.8201C25.7866 18.4421 24.339 20.4421 22.3906 22.3905C20.4421 24.339 18.4422 25.7866 16.8201 26.5715C16.0031 26.9668 15.3504 27.1605 14.8891 27.2055C14.5714 27.2365 14.4368 27.1917 14.3956 27.1721C14.3726 27.1242 14.2909 26.9053 14.4175 26.3167C14.5708 25.6036 14.9793 24.6438 15.6692 23.5211C16.505 22.1611 17.6998 20.6496 19.1748 19.1747C20.6496 17.6998 22.1612 16.5049 23.5212 15.6691C24.6438 14.9793 25.6036 14.5708 26.3167 14.4175V14.4175M2.9413 19.4935L12.5065 29.0587C13.2542 29.8065 14.2685 29.9453 15.1478 29.8595C16.039 29.7727 17.0099 29.4421 17.9816 28.9719C19.9368 28.0258 22.1746 26.3778 24.2762 24.2761C26.3778 22.1745 28.0258 19.9368 28.972 17.9815C29.4421 17.0099 29.7727 16.039 29.8596 15.1478C29.9453 14.2685 29.8065 13.2542 29.0588 12.5065L19.4936 2.94124C18.5685 2.01618 17.251 2.01714 16.1908 2.24516C15.0721 2.48574 13.8223 3.05612 12.5598 3.832C10.9986 4.79143 9.32544 6.12234 7.72391 7.72386C6.1224 9.32532 4.79149 10.9985 3.83205 12.5597C3.05618 13.8223 2.48581 15.0721 2.24523 16.1907C2.0172 17.251 2.01623 18.5685 2.9413 19.4935V19.4935"
+              fill="#00D4C8"
+            />
+          </svg>
+        </figure>
+        <h1 class="font-bold text-2xl">SimpLedger</h1>
+      </section>
+      <h1 class="text-center text-[#0F172A] text-2xl font-semibold leading-7">Welcome Back</h1>
+      <h2 class="sub-headline-color mt-2">Manage your ledger with simplicity</h2>
+    </section>
     @if (formState() && error() != '') {
       <section class="error-global bg-red-100 text-center rounded-sm text-sm mx-auto mt-10 py-3">
         <p>Invalid login credentials</p>
       </section>
     }
 
-    <form [formGroup]="form" (ngSubmit)="submitLogin()" class="flex flex-col p-7 my-5">
-      <label for="email" class="labelGlobal">Email</label>
-      <input
-        type="text"
-        id="email"
-        class="inputGlobal"
-        formControlName="email"
-        placeholder="you@Example.com"
-      />
-      @if (emailState()?.touched && emailState()?.invalid) {
-        @if (emailState()?.errors?.['required']) {
-          <p class="error-global">Email is required</p>
-        }
-        @if (emailState()?.errors?.['email']) {
-          <p class="error-global">Email is invalid</p>
-        }
-      }
-      <label for="password" class="labelGlobal">Password</label>
-      <input type="password" id="passowrd" class="inputGlobal" formControlName="password" />
-      @if (passwordState()?.touched && passwordState()?.invalid) {
-        @if (passwordState()?.errors?.['required']) {
-          <p class="error-global">Password is required</p>
-        } @else {
-          <ul>
-            <li class="mb-2 font-semibold tracking-wide leading-tight px-2">
-              Password must contain:
-            </li>
-            <li
-              class="error-global"
-              [ngClass]="{
-                'text-green-500!': !passwordState()?.errors?.['lessThanEight'],
-              }"
-            >
-              At least 8 characters
-            </li>
-            <li
-              class="error-global"
-              [ngClass]="{
-                'text-green-500!': !passwordState()?.errors?.['missingUppercase'],
-              }"
-            >
-              One uppercase letter (A-Z)
-            </li>
-            <li
-              class="error-global"
-              [ngClass]="{
-                'text-green-500!': !passwordState()?.errors?.['missingLowercase'],
-              }"
-            >
-              One lowercase letter (a-z)
-            </li>
-            <li
-              class="error-global"
-              [ngClass]="{
-                'text-green-500!': !passwordState()?.errors?.['missingDigit'],
-              }"
-            >
-              One number (0-9)
-            </li>
-            <li
-              class="error-global"
-              [ngClass]="{
-                'text-green-500!': !passwordState()?.errors?.['missingSpecialCharacter'],
-              }"
-            >
-              One special character (!@#$%^&*)
-            </li>
-          </ul>
-        }
-      }
+    <form [formGroup]="form" (ngSubmit)="submitLogin()" class="p-7 my-5 w-100">
+      <app-input
+        [formGroups]="form"
+        [label]="'Email'"
+        [inputId]="'email'"
+        [inputType]="'text'"
+        [InputFormControlName]="'email'"
+        [inputState]="emailState()"
+        [placeHolder]="'you@Example.com'"
+      ></app-input>
+      <app-input
+        [formGroups]="form"
+        [label]="'Password'"
+        [inputId]="'password'"
+        [inputType]="'password'"
+        [InputFormControlName]="'password'"
+        [forgotPasswordLink]="'/'"
+        [inputState]="passwordState()"
+        [placeHolder]="'********'"
+      ></app-input>
       <button
         type="submit"
         [disabled]="!formState()"
         [ngClass]="{
           btnGlobal: true,
-          'bg-[#1666ba]': true,
-          'text-white mt-3': true,
+          'bg-[#00D4C8] text-[#280F48] mt-3 w-full': true,
           'bg-black/10': !formState(),
           'hover:scale-[1.0]': !formState(),
         }"
       >
         Dive in
       </button>
+      <p class="text-sm text-center my-5">
+        Don't have an account?
+        <a routerLink="/register" class="linkColorGlobal">Create an account</a>
+      </p>
     </form>
+    <section class="absolute bottom-0 w-full bg-[#F8FAFC] rounded-b-3xl">
+      <a routerLink="/" class="flex flex-row gap-2 items-center text-sm justify-center my-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1"
+          stroke="currentColor"
+          class="size-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18"
+          />
+        </svg>
+        Go back
+      </a>
+    </section>
   </section>
 </section>

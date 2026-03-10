@@ -44,10 +44,21 @@ button {
 
   .error-global {
     @apply mb-2
+    text-sm
     text-red-500
     font-semibold
     tracking-wide
     leading-tight
     px-2;
+  }
+  .headline-color {
+    @apply text-[#0F172A];
+  }
+  .sub-headline-color {
+    @apply text-[#64748B];
+  }
+
+  .linkColorGlobal {
+    @apply text-blue-500;
   }
 }

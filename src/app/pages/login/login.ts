@@ -4,10 +4,11 @@ import { LoginValidation } from '../../validation/login/login-validation';
 import { CommonModule } from '@angular/common';
 import { LoginServices } from '../../services/login/login-service';
 import { RouterLink } from '@angular/router';
+import { Form_Input } from '../../components/form_input/form_input';
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, Form_Input],
   templateUrl: './login.html',
 })
 export class Login implements OnInit {
@@ -37,9 +38,9 @@ export class Login implements OnInit {
   }
 
   emailState() {
-    return this.form.get('email');
+    return this.form.get('email') as FormControl;
   }
   passwordState() {
-    return this.form.get('password');
+    return this.form.get('password') as FormControl;
   }
 }
