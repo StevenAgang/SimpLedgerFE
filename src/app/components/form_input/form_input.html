@@ -14,14 +14,20 @@
       placeholder="{{ placeHolder }}"
       formControlName="{{ inputFormControlName }}"
       class="{{ inputCss }}"
+      [autocomplete]="verification ? 'off' : 'true'"
+      (keypress)="NumericInput($event)"
+      [ngClass]="{
+        'bg-red-100 border border-red-300 ': state()?.touched && state()?.invalid,
+      }"
+      [hidden]="hidden"
     />
   }
-  @if (inputState) {
+  @if (inputState && !verification) {
     @if (state()?.touched && state()?.invalid) {
       @if (inputId === 'password') {
         @if (state()?.errors?.['required']) {
           <p class="{{ errorCss }}">Password is required</p>
-        } @else {
+        } @else if (!state()?.errors?.['required'] && passwordValidation) {
           <ul>
             <li class="mb-2 font-semibold tracking-wide leading-tight px-2">
               Password must contain:

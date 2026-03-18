@@ -10,33 +10,18 @@
     <section>
       <section class="flex gap-2 items-center my-5">
         <figure class="w-13 h-13 bg-[#280F48] flex justify-center items-center rounded-2xl">
-          <svg
-            width="32"
-            height="32"
-            viewBox="0 0 32 32"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M26.3167 14.4175C26.9054 14.2909 27.1242 14.3726 27.1721 14.3956C27.1918 14.4367 27.2365 14.5713 27.2055 14.8891C27.1606 15.3503 26.9668 16.0031 26.5715 16.8201C25.7866 18.4421 24.339 20.4421 22.3906 22.3905C20.4421 24.339 18.4422 25.7866 16.8201 26.5715C16.0031 26.9668 15.3504 27.1605 14.8891 27.2055C14.5714 27.2365 14.4368 27.1917 14.3956 27.1721C14.3726 27.1242 14.2909 26.9053 14.4175 26.3167C14.5708 25.6036 14.9793 24.6438 15.6692 23.5211C16.505 22.1611 17.6998 20.6496 19.1748 19.1747C20.6496 17.6998 22.1612 16.5049 23.5212 15.6691C24.6438 14.9793 25.6036 14.5708 26.3167 14.4175V14.4175M2.9413 19.4935L12.5065 29.0587C13.2542 29.8065 14.2685 29.9453 15.1478 29.8595C16.039 29.7727 17.0099 29.4421 17.9816 28.9719C19.9368 28.0258 22.1746 26.3778 24.2762 24.2761C26.3778 22.1745 28.0258 19.9368 28.972 17.9815C29.4421 17.0099 29.7727 16.039 29.8596 15.1478C29.9453 14.2685 29.8065 13.2542 29.0588 12.5065L19.4936 2.94124C18.5685 2.01618 17.251 2.01714 16.1908 2.24516C15.0721 2.48574 13.8223 3.05612 12.5598 3.832C10.9986 4.79143 9.32544 6.12234 7.72391 7.72386C6.1224 9.32532 4.79149 10.9985 3.83205 12.5597C3.05618 13.8223 2.48581 15.0721 2.24523 16.1907C2.0172 17.251 2.01623 18.5685 2.9413 19.4935V19.4935"
-              fill="#00D4C8"
-            />
-          </svg>
+          <img
+            src="https://res.cloudinary.com/dwwjrds1j/image/upload/v1773266972/loginicon_wixosd.svg"
+            alt=""
+          />
         </figure>
         <h1 class="font-bold text-2xl">SimpLedger</h1>
       </section>
       <h1 class="text-center text-[#0F172A] text-2xl font-semibold leading-7">Welcome Back</h1>
       <h2 class="sub-headline-color mt-2">Manage your ledger with simplicity</h2>
     </section>
-    @if (formState() && error() != '') {
-      <section class="error-global bg-red-100 text-center rounded-sm text-sm mx-auto mt-10 py-3">
-        <p>Invalid login credentials</p>
-      </section>
-    }
-
-    <form [formGroup]="form" (ngSubmit)="submitLogin()" class="p-7 my-5 w-100">
+    <form [formGroup]="form" (ngSubmit)="submitLogin()" class="formGlobal mt-5">
+      <app-error [errorMessage]="error"> </app-error>
       <app-input
         [formGroups]="form"
         [label]="'Email'"
@@ -60,15 +45,37 @@
         type="submit"
         [disabled]="!formState()"
         [ngClass]="{
-          btnGlobal: true,
-          'bg-[#00D4C8] text-[#280F48] mt-3 w-full': true,
+          btnFormGlobal: true,
           'bg-black/10': !formState(),
           'hover:scale-[1.0]': !formState(),
         }"
       >
-        Dive in
+        @if (isLoading()) {
+          <img
+            src="https://res.cloudinary.com/dwwjrds1j/image/upload/v1773854810/svgviewer-output_ie6bqd.svg"
+            alt="Loader"
+          />
+        } @else {
+          Dive in
+        }
       </button>
-      <p class="text-sm text-center my-5">
+      <p
+        class="text-center mt-4 lines flex justify-center flex-row gap-2 items-center text-black/50"
+      >
+        or
+      </p>
+      <a
+        class="btnLanding flex justify-center gap-2 items-center mt-5 bg-[#F8FAFC]/50 border border-[#c0cbcd]"
+        href="https://localhost:7278/user/login-google"
+      >
+        <img
+          src="https://res.cloudinary.com/dwwjrds1j/image/upload/v1773599984/google-icon-logo-svgrepo-com_rrxzy8.svg"
+          alt="Google Icon"
+          class="w-5 inline"
+        />
+        Continue with Google
+      </a>
+      <p class="text-sm text-center my-5 pb-7">
         Don't have an account?
         <a routerLink="/register" class="linkColorGlobal">Create an account</a>
       </p>

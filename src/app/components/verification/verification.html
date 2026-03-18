@@ -1,0 +1,45 @@
+<section class="absolute left-0 right-0 top-0 bottom-0 flex justify-center items-center">
+  <section class="relative bg-white/90 rounded-3xl p-5 flex flex-col">
+    <section
+      class="bg-[#00D4C8]/20 blur-[6rem] w-70 h-70 rounded-3xl absolute -left-10 -top-10 -z-1"
+    ></section>
+    <h1 class="text-center my-4 text-lg font-bold text-[#0F172A] self-center text-wrap">
+      We sent a 6 digit code to {{ email }}
+    </h1>
+    <app-error [errorMessage]="error"></app-error>
+    <form [formGroup]="verifyForm" (ngSubmit)="submitCode()" class="formGlobal self-center">
+      <app-input
+        [label]="'Enter the 6 digit code to activate your account'"
+        [formGroups]="verifyForm"
+        [inputId]="'code'"
+        [inputType]="'text'"
+        [InputFormControlName]="'code'"
+        [inputState]="codeState()"
+        [forCodeVerification]="true"
+      ></app-input>
+      <button
+        type="button"
+        [disabled]="remainingTime() !== 0"
+        [ngClass]="{
+          'text-gray-400': remainingTime() != 0,
+          linkColorGlobal: remainingTime() == 0,
+        }"
+        (click)="resendCode()"
+      >
+        {{ remainingTime() == 0 ? 'Resend' : 'Resend in ' + remainingTime() }}
+      </button>
+      <button
+        type="submit"
+        [disabled]="!formState()"
+        [ngClass]="{
+          btnFormGlobal: true,
+          'bg-black/10': !formState(),
+          'hover:scale-[1.0]': !formState(),
+        }"
+      >
+        Activate
+      </button>
+      <p class="text-gray-500 text-[12px] text-center mt-5">Code is valid for 5 minutes</p>
+    </form>
+  </section>
+</section>

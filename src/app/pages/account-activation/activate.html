@@ -1,0 +1,46 @@
+<section class="absolute left-0 right-0 top-0 bottom-0 flex justify-center items-center">
+  <section class="relative bg-white/90 rounded-3xl p-5 flex flex-col">
+    <section
+      class="bg-[#00D4C8]/20 blur-[6rem] w-70 h-70 rounded-3xl absolute -left-10 -top-10 -z-1"
+    ></section>
+    <h1 class="text-center my-4 text-lg font-bold text-[#0F172A]">
+      Enter your email to activate your account
+    </h1>
+    <app-error [errorMessage]="error"> </app-error>
+    <form [formGroup]="activateForm" (ngSubmit)="submitForm()" class="formGlobal">
+      <app-input
+        [formGroups]="activateForm"
+        [inputId]="'email'"
+        [inputType]="'email'"
+        [InputFormControlName]="'email'"
+        [inputState]="emailState()"
+      ></app-input>
+      <button
+        type="submit"
+        [disabled]="formState()"
+        [ngClass]="{
+          'text-gray-400': !formState(),
+          linkColorGlobal: formState(),
+        }"
+      ></button>
+      <button
+        type="submit"
+        [disabled]="!formState()"
+        [ngClass]="{
+          btnFormGlobal: true,
+          'bg-black/10': !formState(),
+          'hover:scale-[1.0]': !formState(),
+        }"
+      >
+        @if (isLoading()) {
+          <img
+            src="https://res.cloudinary.com/dwwjrds1j/image/upload/v1773854810/svgviewer-output_ie6bqd.svg"
+            alt="Loader"
+          />
+        } @else {
+          Activate
+        }
+      </button>
+    </form>
+  </section>
+</section>

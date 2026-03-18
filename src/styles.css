@@ -15,7 +15,7 @@ button {
 }
 
 @layer components {
-  .btnGlobal {
+  .btnLanding {
     @apply px-4 
         py-2
         font-semibold
@@ -24,6 +24,19 @@ button {
         duration-200
         hover:scale-[1.02]
         cursor-pointer;
+  }
+
+  .btnFormGlobal {
+    @apply bg-[#00D4C8] text-[#280F48] mt-3 w-full px-4 
+        py-2
+        font-semibold
+        rounded-3xl
+        transition-all
+        duration-200
+        hover:scale-[1.02]
+        cursor-pointer
+        flex
+        justify-center;
   }
 
   .inputGlobal {
@@ -49,6 +62,7 @@ button {
     font-semibold
     tracking-wide
     leading-tight
+    w-full
     px-2;
   }
   .headline-color {
@@ -61,4 +75,34 @@ button {
   .linkColorGlobal {
     @apply text-blue-500;
   }
+  .formGlobal {
+    @apply flex flex-col px-7 mb-5 py-2 w-100;
+  }
+
+  .codeInputGlobal {
+    @apply w-10 px-3
+    text-center
+    py-2
+    bg-[#f5f5f5]
+    rounded-lg
+    border
+    border-black/10
+    text-sm;
+  }
+}
+input[type='radio']:checked + .selector {
+  background-color: #280f48 !important;
+  color: #fff;
+  border-color: #280f48 !important;
+}
+
+.lines::after,
+.lines::before {
+  content: '';
+  margin-top: 3px;
+  height: 1px;
+  width: 100%;
+  line-height: 1;
+  display: block;
+  background-color: rgba(0, 0, 0, 0.1);
 }
